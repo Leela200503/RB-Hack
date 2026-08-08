@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { stripeWebhookSecret, stripe } from "@/lib/stripe";
+import { stripeWebhookSecret, getStripe } from "@/lib/stripe";
 import prisma from "@/lib/prisma";
 
 export const runtime = "nodejs";
@@ -10,6 +10,11 @@ export async function POST(request: Request) {
 
   if (!signature || !stripeWebhookSecret) {
     return new Response(JSON.stringify({ error: "Webhook configuration missing" }), { status: 400 });
+  }
+
+  const stripe = getStripe();
+  if (!stripe) {
+    return new Response(JSON.stringify({ error: "Stripe not configured" }), { status: 500 });
   }
 
   let event: Stripe.Event;

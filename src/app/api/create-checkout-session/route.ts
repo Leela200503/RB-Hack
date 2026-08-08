@@ -1,4 +1,4 @@
-import { stripe, stripePriceProId } from "@/lib/stripe";
+import { getStripe, stripePriceProId } from "@/lib/stripe";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -14,6 +14,11 @@ export async function POST() {
   const user = await prisma.user.findUnique({ where: { email: session.user.email } });
   if (!user) {
     return new Response(JSON.stringify({ error: "User not found" }), { status: 404 });
+  }
+
+  const stripe = getStripe();
+  if (!stripe) {
+    return new Response(JSON.stringify({ error: "Stripe not configured" }), { status: 500 });
   }
 
   const customerId = user.stripeCustomerId ?? (await stripe.customers.create({ email: user.email })).id;
