@@ -1,6 +1,6 @@
 export const runtime = "nodejs";
 
-import { hash } from "bcrypt";
+import { hash } from "bcryptjs";
 import prisma from "@/lib/prisma";
 
 export async function POST(request: Request) {
