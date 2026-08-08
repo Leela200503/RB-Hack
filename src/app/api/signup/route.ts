@@ -1,3 +1,5 @@
+export const runtime = "nodejs";
+
 import { hash } from "bcrypt";
 import prisma from "@/lib/prisma";
 

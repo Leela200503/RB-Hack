@@ -1,3 +1,5 @@
+export const runtime = "nodejs";
+
 import { authOptions } from "@/lib/auth";
 import { getServerSession } from "next-auth";
 import prisma from "@/lib/prisma";
